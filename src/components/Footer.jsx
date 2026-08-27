@@ -58,7 +58,7 @@ const Footer = () => {
                         window.scrollTo({top: 8300, behavior: "smooth"});
                     }
                 }}>Contact</Link>
-            <a href={Resume} className="footer-link" target="_blank" rel="noopener noreferrer">Resumé</a>
+            <a href={Resume} className="footer-link" target="_blank" rel="noopener noreferrer">Resume</a>
           </nav>
         </div>
       </div>

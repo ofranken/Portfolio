@@ -8,6 +8,10 @@ import cleanroomCover from "../images/Cover XR Cleanroom.png"
 import cafePOSCover from "../images/Cover Cafe POS.png"
 import portfolioCover from "../images/Cover Portfolio Website.png"
 import blackOpsCover from "../images/Cover Black Ops.png"
+import iPermitCover from "../images/Cover iPermit.png"
+import TVWebsiteCover from "../images/Cover TVWebsite.png"
+import ProcureCover from "../images/Cover Procure.png"
+import natureCover from "../images/Cover VRNature.png"
 
 function ProjectCards() {
   const projects = [
@@ -18,10 +22,34 @@ function ProjectCards() {
       image: cleanroomCover
     },
     {
+      id: 'xr-nature',
+      name: "XR Nature Immersion Studies",
+      description: "Collaborative research efforts with University of Minnesota on human perception of virtualized nature.",
+      image: natureCover
+    },
+    {
       id: 'mr-machining',
       name: "MR Machine Control for Modern Manufacturing",
       description: "Mixed reality-based controller for realtime 3D printer and CNC management built for the Microsoft HoloLens 2.",
       image: machiningCover
+    },
+    {
+      id: 'tv-website',
+      name: "TigerVerse Website",
+      description: "Hackathon website I help manage alongside other MUVR exec.",
+      image: TVWebsiteCover
+    },
+    {
+      id: 'ipermit',
+      name: "iPermit Website",
+      description: "Group-developed software engineering project focused on environmental regulation.",
+      image: iPermitCover
+    },
+    {
+      id: 'procure',
+      name: "Procure Website",
+      description: "Duo-developed library management system powered by MySQL.",
+      image: ProcureCover
     },
     {
       id: 'black-ops',

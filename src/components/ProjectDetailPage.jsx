@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import '../styles/ProjectDetailPage.css';
 import websiteCover from "../images/projectmedia/website-project-cover.png"
+import iPermitWorkbook from "../images/projectmedia/iPermit-Workbook.pdf";
+import TVInColor from "../images/projectmedia/TigerVerse-In-Color.png";
+import REUPoster from "../images/projectmedia/NSFREU26Poster-OliviaFranken.png"
 
 function ProjectDetailPage() {
   const { projectId } = useParams();
@@ -51,9 +54,9 @@ function ProjectDetailPage() {
           {
             heading: 'What are the different sections and what are their development statuses?',
             bulletPoints: [
-              'Photolithography Module: Polishing, Nearing Completion',
-              'Reactive Ion Etching (RIE) Module: Work In Progress',
-              'Sputtering Module: Not Started',
+              'Photolithography Module: Polishing, Complete',
+              'Reactive Ion Etching (RIE) Module: Complete',
+              'Sputtering Module: Work In Progress',
               'PPE Module: Not Started',
             ],
             text: 'Note: We are focused on completing the tutorial modes first since the other versions will simply disable certain features'
@@ -73,6 +76,41 @@ function ProjectDetailPage() {
           {
             text: 'Want to know more? Feel free to reach out!'
           }
+        ]
+      }
+    },
+    'xr-nature': {
+      title: 'XR Nature Immersion Studies',
+      description: 'This project is a continuation of the research I conducted for my NSF REU in Human Centered Computing in Summer 2026.',
+      date: 'Summer 2026',
+      status: 'Ongoing',
+      videoUrl: null,
+      imageUrl: REUPoster,
+      squareImage: true,
+      caption: 'Poster for this project detailing various study designs, presented at the end-of-summer University of Minnesota Summer Undergraduate Research Expo (SURE).',
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: 'This project consists of a 3-study research design suite, each with a unique purpose when it comes to understanding human perception of virtualized natural features. In the summer of 2026, we laid the groundwork for the design of these studies, and we hope to run the first in the fall of 2026 through interdisciplinary collaboration across University of Minnesota, Mizzou, and Colorado State.'
+          },
+          {
+            heading: 'Importance',
+            text: 'Once these studies are eventually run, their results could have serious implications for stress-reduction therapies in clinical settings, as well as everyday wellness as XR technology becomes more accessible to the average consumer. They will provide meanginful insights to behavioral psychologists, and design recommendations for XR developers.',
+          },
+          {
+            heading: 'Can you briefly explain each study?',
+            bulletPoints: [
+              'Study 1: Virtual Nature Preference Survey | Online Prolific survey consisting of 2D screenshots of curated virtual nature environments across a range of biomes. The goal is to see if certain landscapes or nature features are universally restorative, and/or if demographics play a role in nature preference.',
+              'Study 2: Immersive Follow-Up Study | This study will build off the results from Study 1, where we will select certain highly or lowly rated environments to be tested for stress reduction effects immersively. The goal is to see if people were able to accurately predict which nature features would be more restorative (i.e. provide greater stress reducing benefits) in 3D, just based on the 2D photograph.',
+              'Study 3: Mixed Reality Workspace Study | This study will leverage the Apple Vision Pro to deliver mixed reality plant stimuli around a series of stress-inducing tasks. Users will be asked to complete a variety of additional tasks in MR to measure their creativity and attention levels. The goal is to determine whether virtual plants in an office can provide similar cognitive benefits to real physical plants, and to measure the user\'s perception of visual realism.',
+            ]
+          },
+          {
+            heading: 'Please note...',
+            text: '...that this is active and ongoing research. If you\'d like to collaborate or learn more, feel free to reach out!'
+          }
+
         ]
       }
     },
@@ -114,6 +152,78 @@ function ProjectDetailPage() {
           },
           {
             text: 'Want to know more? Feel free to reach out!'
+          }
+        ]
+      }
+    },
+    'tv-website': {
+      title: 'TigerVerse Website',
+      description: 'As part of my exec role with MUVR, I help maintain our hackathon website through design guidance, code assistance, and custom graphics.',
+      date: 'April 2026',
+      status: 'Work In Progress',
+      videoUrl: null,
+      pdfUrl: null,
+      imageUrl: TVInColor,
+      caption: 'Visit our hackathon website at https://tigerverse.org/. Please note that its appearance and status will be out of my purview after May 2027.',
+      content: {
+        sections: [
+          {
+            heading: 'What is TigerVerse and MUVR?',
+            text: 'Well, if you haven\'t heard already... MUVR (Mizzou Virtual Reality) is the University of Missouri\'s student-run XR organization. I\'ve been a member throughout my undergrad and now serve as Co-President in my senior year. TigerVerse is our flagship event: Mizzou\'s only XR-specialized hackathon, where students spend 48 hours building projects for a range of XR devices. Our 2026 run drew in sponsors like AWE, Snap Inc., and Veterans United, alongside partners like VR/AR MIT.'
+          },
+          {
+            heading: 'How did we design the website?',
+            text: 'In terms of content, we took inspiration from a vast number of other hackathon websites. When it comes to design, we like to create an idea-board as an exec team following an aesthetic identified by our organization\'s general body. We always try to maintain Mizzou branding, and to stay true to our TV logo, but we\'re always striving for a fresh and exciting new look!'
+          }
+        ]
+      }
+    },
+    'ipermit': {
+      title: 'iPermit Website',
+      description: 'Group-developed web application built for Mizzou\'s software engineering course (CS4320), backed by extensive documentation and diagramming to map out clean, intentional interactions between key functional components.',
+      date: 'April 2026',
+      status: 'Complete',
+      videoUrl: 'https://www.youtube.com/embed/9JCnNXU0yoU',
+      imageUrl: null,
+      pdfUrl: iPermitWorkbook,
+      caption: 'Full demo of the website shown above. Below, find our entire software engineering workbook, including diagrams for key functional component interactions.',
+      content: {
+        sections: [
+          {
+            heading: "What is the website designed to do?",
+            text: "iPermit is a web platform that streamlines environmental permit management between businesses and government regulators. Companies can register accounts, submit permit applications through structured forms, and track their submission history, while regulatory agency staff review, approve, or reject applications through a dedicated review workflow."
+          },
+          {
+            heading: "What sort of activities and documentation went into this project?",
+            bulletPoints: [
+              'Definitions of System Actors and Use Cases',
+              'Use Case Diagrams',
+              'Definitions of Classes',
+              'Class Diagrams',
+              'Sequence Diagrams'
+            ]
+          }
+        ]
+      }
+    },
+    'procure': {
+      title: 'Procure Website',
+      description: 'Co-developed library checkout and book review web application built for Mizzou\'s database management system fundamentals course (CS3380), powered by MySQL.',
+      date: 'November 2025',
+      status: 'Complete',
+      videoUrl: 'https://www.youtube.com/embed/Y5Lve97rj08',
+      pdfUrl: null,
+      imageUrl: null,
+      caption: 'Demo of website functionality and key database retrieval tasks.',
+      content: {
+        sections: [
+          {
+            heading: 'What does the website do?',
+            text: 'Procure functions as a bridge between local community-based libraries and the university library to allow users to manage book reservations all in one place. The course search functionality on the \"My Shelf\" page allows users to see booklists for their courses. We also took inspiration from Goodreads, adding a to-be-read (TBR) section, read books section, and an out-of-5-star review capability.'
+          },
+          {
+            heading: 'How did we build the website?',
+            text: 'The website was built using the React framework, and the database itself was created and managed using a MySQL workbench server.'
           }
         ]
       }
@@ -320,43 +430,59 @@ return (
         )}
       </header>
 
-      {/* Media Section - Only show if videoUrl or imageUrl exists */}
-      {(project.videoUrl || project.imageUrl) && (
-        <div className="project-media">
-          <div 
-            className="media-container"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            {project.videoUrl ? (
-              <div className="relative">
-                <iframe
-                  src={project.videoUrl}
-                  title="Project Video"
-                  className="project-page-video"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-                {/* Animated borders on hover */}
-                {isHovered && (
-                  <div className="video-hover-effects">
-                    <div className="top-glow"></div>
-                    <div className="bottom-glow"></div>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <img
-                src={project.imageUrl}
-                alt={project.title}
-                className="project-page-image"
-              />
-            )}
-          </div>
-          <p className="project-caption">
-            {project.caption}
-          </p>
+            {/* Media Section - Only show if videoUrl or imageUrl exists */}
+      {(project.videoUrl || project.imageUrl || project.pdfUrl) && (
+      <div className="project-media">
+        <div 
+          className="media-container"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+        >
+          {project.videoUrl ? (
+            <div className="relative">
+              <iframe
+                src={project.videoUrl}
+                title="Project Video"
+                className="project-page-video"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+              {isHovered && (
+                <div className="video-hover-effects">
+                  <div className="top-glow"></div>
+                  <div className="bottom-glow"></div>
+                </div>
+              )}
+            </div>
+          ) : project.pdfUrl ? (
+            <iframe
+              src={project.pdfUrl}
+              title="Project PDF"
+              className="project-page-pdf"
+            ></iframe>
+          ) : (
+            <img
+              src={project.imageUrl}
+              alt={project.title}
+              className={`project-page-image ${project.squareImage ? 'project-page-image-square' : ''}`}
+            />
+          )}
+        </div>
+        <p className="project-caption">
+          {project.caption}
+        </p>
+      </div>
+    )}
+
+      {/* PDF Section - renders independently, alongside video */}
+      {project.pdfUrl && (
+        <div className="project-pdf-section">
+          <iframe
+            src={project.pdfUrl}
+            title="Project PDF"
+            className="project-page-pdf"
+          ></iframe>
         </div>
       )}
 

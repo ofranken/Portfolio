@@ -42,7 +42,6 @@
   
   /* Ensure main containers don't overflow */
   .splash-inner-container,
-  .about-section,
   .skills-section,
   .project-section,
   .professional-section,
@@ -50,7 +49,11 @@
     width: 100%;
     overflow-x: hidden;
   }
-  
+
+  .about-section {
+  overflow-x: clip; /* or hidden */
+  position: relative;
+}
   /* Reduce padding on main containers */
   .about-outer-container,
   .contact-section-content {
@@ -286,11 +289,13 @@
 .about-section {
   background-color: var(--backgroundViolet);
   height: 1300px;
-  width: 100wh;
+  width: 100%;
   margin-top: 0;
   margin-bottom: -150px;
   color: white;
   display: flex;
+  position: relative;
+  overflow-x: clip;
 }
 
 .about-flower {
@@ -520,7 +525,44 @@
    .i-vr {
     margin-top: 15px;
    }
+
+    .i-vr:hover {
+    color: #b39cc2;
+    cursor: pointer;
+   }
+
+    .i-lensstudio:hover {
+    cursor: pointer;
+    filter: sepia(0.7) saturate(200%) hue-rotate(270deg) brightness(0.75);
+    }
+
+    .i-xcode:hover {
+      cursor: pointer;
+      filter: sepia(1) saturate(800%) hue-rotate(200deg) brightness(0.9);
+    }
+    .i-unreal:hover {
+      cursor: pointer;
+      filter: sepia(1) saturate(800%) hue-rotate(200deg) brightness(0.9);
+    }
+
+
+   .i-unreal {
+    margin-bottom: 15px;
+        transition: filter 0.2s ease;
+
+   }
+
+   .i-xcode {
+    margin-bottom: 15px;
+   }
    
+   .i-lensstudio {
+    margin-top: -5px;
+    margin-bottom: -20px;
+    color: white;
+    transition: filter 0.2s ease;
+
+  }
    .p-vr {
     margin-top: -25px;
    }
@@ -533,6 +575,19 @@
       .i-vr {
         height: 50px;
         width: 50px;
+      }
+      .i-unreal {
+        height: 50px;
+        width: 50px;
+      }
+      .i-xcode {
+        height: 50px;
+        width: 50px;
+      }
+      .i-lensstudio
+      {
+        height: 60px;
+        width: 60px;
       }
 
       .p-vr {
@@ -1357,3 +1412,14 @@
     gap: 8px 20px;
   }
 }
+.project-pdf-section {
+  margin-top: 2rem;
+}
+
+.project-page-pdf {
+  width: 100%;
+  height: 800px;
+  border: none;
+  border-radius: 8px;
+}
+

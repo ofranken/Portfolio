@@ -37,8 +37,9 @@ function AboutSection() {
             <div className="about-inner-container-text">
                 <h2 id="about-large-screen" className="section-title">About...</h2>
                 <h3 className="section-subtitle">Olivia K. Franken</h3>
-                <p className="section-description">I am a computer science student at the University of Missouri. As a purpose-driven learner, my curiosity blurs industry lines in the pursuit of my work's "big why." Despite having a vast range of skills, I am most passionate about machine learning, 3D modeling and animation, as well as finding new ways to educate using technology.</p>
-                <p className="section-description">Currently, I am working under a fellowship in cognitive game development with virtual reality. I look forward to using and iterating on the world's latest innovations and continually expanding my areas of expertise.</p>
+                <p className="section-description">I am a senior computer science student at the University of Missouri, and I am passionate about 3D modeling, animation, game development, system usability, and education. Over the past few years I have completely immersed myself in the XR community, attending multiple ICXR events, becoming Co-President of MUVR, acting as Logistics Coordinator of TigerVerse 2026, and I have been happy to serve as an undergraduate TA for a 3D modeling and animation course over the past year and a half.</p>
+                <p className="section-description">I have thoroughly enjoyed my experience in academic research, and I am actively looking for PhD assistantships in HCI.
+</p>
 
             </div>
            

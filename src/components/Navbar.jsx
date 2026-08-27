@@ -67,12 +67,16 @@ function Navbar() {
                         window.scrollTo({top: 5400, behavior: "smooth"});
                     }
                 }}>Developments</Link>
-                <Link to="/#contact" onClick={() => {
+                <Link to="/#contact" onClick={(e) => {
                     if(location.pathname === "/") {
-                        window.scrollTo({top: 8300, behavior: "smooth"});
+                        e.preventDefault();
+                        window.scrollTo({
+                            top: document.documentElement.scrollHeight,
+                            behavior: "smooth"
+                        });
                     }
                 }}>Contact</Link>
-                <a href={Resume} target="_blank" rel="noopener noreferrer">Resumé</a>
+                <a href={Resume} target="_blank" rel="noopener noreferrer">Resume</a>
                 <button className="nav-btn nav-close-btn" onClick={showNavbar}>
                     <FaTimes />
                 </button>
