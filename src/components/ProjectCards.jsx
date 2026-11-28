@@ -12,6 +12,11 @@ import iPermitCover from "../images/Cover iPermit.png"
 import TVWebsiteCover from "../images/Cover TVWebsite.png"
 import ProcureCover from "../images/Cover Procure.png"
 import natureCover from "../images/Cover VRNature.png"
+import vieCover from "../images/Cover VIE.png"
+import mysightCover from "../images/Cover mysight.png"
+import medifyCover from "../images/Cover MedifyRx.png"
+import scrappCover from "../images/Cover Scrapp.png"
+import ravenCover from "../images/Cover Raven.png"
 
 function ProjectCards() {
   const projects = [
@@ -26,6 +31,36 @@ function ProjectCards() {
       name: "XR Nature Immersion Studies",
       description: "Collaborative research efforts with University of Minnesota on human perception of virtualized nature.",
       image: natureCover
+    },
+    {
+      id: 'vie-pipeline',
+      name: "VIE VR Immersive Eye Tracking",
+      description: "VIE (VR Immersive Eye Tracking) is a work-in-progress open-source toolkit whose five modules let researchers prepare, collect, analyze and visualize gaze data from VR studies.",
+      image: vieCover
+    },
+    {
+      id: 'scrapp',
+      name: "Scrapp - from Immerse the Bay 2026",
+      description: "Use Meta AI glasses on the go to turn real-world objects into digital stickers and create 3D collages or scavenger hunts that will challenge your friends.",
+      image: scrappCover
+    },
+    {
+      id: 'raven-tamagotchi',
+      name: "Raven Tamagotchi - Raven Resonance 1hr MiniHack",
+      description: "A tamagotchi raven on Raven Prism glasses that reacts to your phone habits. One of 4 winners out of 55 at the one-hour Raven Prism mini hack.",
+      image: ravenCover
+    },
+    {
+      id: 'medifyrx',
+      name: "Medify.Rx - from TigerHacks 2026",
+      description: "A web and mobile app that turns medical jargon, prescription labels, and drug interactions into plain language. Winner of Most Convoluted Tech Stack at TigerHacks 2026.",
+      image: medifyCover
+    },
+    {
+      id: 'mysight',
+      name: "mysight - from MIT RealityHack 2026",
+      description: "A hackathon project aiming to prototype a long term PTSD/Anxiety recovery tool built on the Snap Spectacles.",
+      image: mysightCover
     },
     {
       id: 'mr-machining',

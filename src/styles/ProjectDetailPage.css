@@ -475,3 +475,18 @@ nav,
   width: 100%;
   height: 100%;
 }
+/* Clickable video timestamps */
+.timestamp-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #b39cc2;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.timestamp-link:hover {
+  color: #e6e6fa;
+}

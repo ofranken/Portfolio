@@ -4,11 +4,20 @@ import '../styles/ProjectDetailPage.css';
 import websiteCover from "../images/projectmedia/website-project-cover.png"
 import iPermitWorkbook from "../images/projectmedia/iPermit-Workbook.pdf";
 import TVInColor from "../images/projectmedia/TigerVerse-In-Color.png";
+import VIEPaper from "../images/projectmedia/VIE-CHI-Paper.pdf";
 import REUPoster from "../images/projectmedia/NSFREU26Poster-OliviaFranken.png"
 
 function ProjectDetailPage() {
   const { projectId } = useParams();
-  const [isHovered, setIsHovered] = useState(false);
+  const [hoveredVideo, setHoveredVideo] = useState(null);
+  // Per-video start time set by clicking a timestamp: { [videoIndex]: { seconds, nonce } }
+  const [videoStarts, setVideoStarts] = useState({});
+
+  const seekVideo = (videoIndex, seconds) => {
+    setVideoStarts(prev => ({ ...prev, [videoIndex]: { seconds, nonce: Date.now() } }));
+    const el = document.getElementById(`project-video-${videoIndex}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
 
   // Project data for all your projects
   const projectData = {
@@ -111,6 +120,289 @@ function ProjectDetailPage() {
             text: '...that this is active and ongoing research. If you\'d like to collaborate or learn more, feel free to reach out!'
           }
 
+        ]
+      }
+    },
+    'vie-pipeline': {
+      title: 'VIE VR Immersive Eye Tracking',
+      description: 'VIE (VR Immersive Eye Tracking) is an open-source, five-module framework that takes VR eye tracking research from scene preparation and gaze collection through hypothesis testing and 3D visualization.',
+      date: 'June 2026',
+      status: 'Ongoing',
+      // Multiple videos: list in display order, each with its own caption.
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/sr8Iic0bnMs',
+          caption: 'Video 1: a walkthrough of the configuration options in GazeStats, VIE\'s analysis module. This video covers GazeStats only. The other four modules are not shown here.'
+        },
+        {
+          url: 'https://www.youtube.com/embed/OgrUMcTd0kg',
+          caption: 'Video 2: the video figure from our CHI resubmission, showing real RIE student user testing data and Varjo XR-4 calibration accuracy data being run through GazeStats. This video also focuses on GazeStats; the other four modules are not demonstrated here.'
+        }
+      ],
+      imageUrl: null,
+      // Optional: paper embedded at the very bottom, above the back button
+      paperUrl: VIEPaper,
+      paperCaption: 'Our CHI paper describing all five VIE modules and both evaluations. I am the first author. Sadly, this paper has been rejected twice, so it remains an unpublished draft we aim to improve further for VRST 2027.',
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: 'VIE is an open-source framework for researchers who use eye tracking in VR studies. Gaze research in practice usually means stitching together separate tools for scene preparation, gaze recording, validation, statistics, and visualization. VIE brings this workflow together in five interoperable modules that can be used independently or in combination, and it is the subject of a paper we have submitted to CHI.'
+          },
+          {
+            heading: 'The five modules',
+            text: 'VIE covers the whole path from setting up a scene to presenting results:',
+            bulletPoints: [
+              'SceneProbe: a Unity utility that scans a scene and flags objects with missing colliders or tags, so gaze targets are set up correctly before any data is collected.',
+              'GazeLog: records object-level gaze dwell events and training-step progression during a VR session, outputting CSV files.',
+              'GazeReplay: lets a researcher review recorded gaze directly in the Unity editor, as heatplots or scantrails, to quickly check data quality.',
+              'GazeStats: a Python application with a locally hosted GUI that computes attention metrics, integrates survey and task data, and runs hypothesis tests.',
+              'GazeMap: a Blender add-on that produces publication-quality heatmaps and scanpaths on top of your 3D scene.'
+            ]
+          },
+          {
+            heading: 'What the videos show',
+            text: 'Both videos below are about GazeStats, the analysis module. If you are curious about the other 4 (SceneProbe, GazeLog, GazeReplay, and GazeMap) please take a look at the paper draft.'
+          },
+          {
+            heading: 'Video 1: Adaptability (GazeStats configuration)',
+            videoIndex: 0, // timestamps in this list seek videos[0]
+            bulletPoints: [
+              '[1:38] Data source toggles (gaze, training log, sessions, surveys) and minimum dwell-event duration filter',
+              '[3:58] Adapting to alternate data folder structures',
+              '[4:59] CSV column mapping that adapts to different collection formats',
+              '[5:30] Defining object of interest categories to clean up messy eye tracking collider data',
+              '[0:00] Temporal granularity settings',
+              '[6:18] Configuring how to score your pre/post survey data points',
+              '[7:24] Hypothesis table and multiple-comparison correction',
+              '[9:00] Integrated results file browser',
+            ]
+          },
+          {
+            heading: 'Video 2: Running Real Data',
+            videoIndex: 1, // timestamps in this list seek videos[1]
+            bulletPoints: [
+              '[0:20] RIE student user testing: 10 participants, Meta Quest Pro',
+              '[2:50] Attention metrics and hypothesis results',
+              '[3:04] Varjo XR-4 calibration accuracy data: 3 participants',
+              '[4:00] Expected 25 targets recovered, no analysis code changes'
+            ]
+          },
+          {
+            heading: 'What\'s next?',
+            text: 'I am actively working on adding more sophisticated fixation classification algorithms to GazeStats, as well as a headset calibration accuracy module that will become VIE\'s sixth module. In spring 2027, I plan to conduct usability testing with education, learning technology, IT, and computer science researchers, using student user testing data freshly collected during the photolithography training round I helped administer in September 2026.'
+          },
+          {
+            text: 'Want to collaborate, try the toolkit, or learn more? Feel free to reach out!'
+          }
+        ]
+      }
+    },
+    'raven-tamagotchi': {
+      title: 'Raven Tamagotchi',
+      description: "A tamagotchi raven that lives in the corner of Raven Prism glasses and reacts to how you use your phone. A winning project from the Raven Prism mini hack at Immerse the Bay 2026.",
+      date: null,
+      status: 'Complete',
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/6lmOFtocQfU',
+          caption: "Demo video for Raven Tamagotchi, recorded within the same hour as the rest of the project."
+        }
+      ],
+      imageUrl: null,
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: "A pixel-art raven (inspired by Raven Resonance's adorable mascot plushie) lives in the corner of your Raven Prism glasses and reacts to how you use your phone. Doomscroll and it gets hurt. Answer email, go for a walk, or put the phone down and it thrives. Look at it and it showers you with hearts. Our team was one of four projects recognized out of 55 at the Raven Prism mini hack."
+          },
+          {
+            heading: 'The one-hour mini hack',
+            text: "The mini hack was originally supposed to last just one hour on the Saturday of the hackathon. The organizers extended it to two hours, but we stayed true to the original one-hour guidelines so we wouldn't fall behind on our main project. The entire project and its demo video took us under an hour."
+          },
+          {
+            heading: 'What does it do?',
+            bulletPoints: [
+              "Four stats: health, food, energy, and play, shown as a pixel HUD",
+              "Doomscrolling apps like Instagram, TikTok, X, and Facebook hurt the raven, while email and Canvas feed it and walking or Zoom calls keep it playful",
+              "Looking at the raven for about half a second triggers hearts, so eye tracking is the interaction to pet the raven instead of buttons",
+              "The raven goes dizzy, groggy, and eventually dies as health drops, puts on sunglasses in sunlight, and throws a disco party when every stat is maxed"
+            ]
+          },
+          {
+            heading: 'How did we build it?',
+            text: "The glasses app is written in Python with the Raven Framework, and every animation is procedural: no sprite sheets, just a raven, shading, wings, particles, and a disco ball generated in code each frame. A small Kotlin Android companion app tracks the foreground app, screen state, step count, and light sensor, and sends them to the glasses over HTTP. It works end to end on a real Pixel 9 and the Raven simulator."
+          },
+          {
+            heading: 'Recognition from Raven',
+            text: "Raven's team was at Immerse the Bay and recognized the winning mini hack projects. Check out the LinkedIn post highlighting the winners and Raven's presence at the event:",
+            link: { url: 'https://lnkd.in/p/gKWnsM-z', label: 'Raven Prism mini hack winners on LinkedIn' }
+          },
+          {
+            heading: 'Source code',
+            text: "The full code, setup instructions, and animation previews are on GitHub:",
+            link: { url: 'https://github.com/ofranken/RavenPrismTamagotchi', label: 'RavenPrismTamagotchi on GitHub' }
+          }
+        ]
+      }
+    },
+    'scrapp': {
+      title: 'Scrapp',
+      description: "Smart glasses and mobile app that turn real-world objects into digital stickers for collages, 3D models, social AR viewing, and scavenger hunts. Built at Immerse the Bay 2026.",
+      date: null,
+      status: 'Complete',
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/r3MHX57AOso',
+          caption: "Project video for Scrapp."
+        }
+      ],
+      imageUrl: null,
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: "Scrapp brings traditional scrapbooking and the junk journaling trend into the digital space, making it easier to share your creations and collaborate with friends. Put on a pair of smart glasses, say \"Scrapp that,\" and any object in the real world becomes a virtual sticker."
+          },
+          {
+            heading: 'What does it do?',
+            bulletPoints: [
+              "Capture: hands-free voice capture on smart glasses turns what you see into stickers",
+              "Create: arrange stickers into collages in the mobile and web app, or turn any sticker into a 3D model with Meshy.ai",
+              "Share: send stickers to friends in the app, or export them to your photos app or favorite social platform",
+              "Hunts: turn the places you scrapbook into scavenger hunts for your friends, with a shared leaderboard",
+              "Inclusive AR: friends without smart glasses can still participate by making stickers with their phone camera and placing them in AR"
+            ]
+          },
+          {
+            heading: 'How did we build it?',
+            text: "The Meta Wearables Device Access Toolkit captures images and voice commands, and SAM3 segments each image to cut out the requested object. Stickers and 3D models are placed in the real world with ARCore and SceneView, and a three.js page powers 3D collages. For hunts, OpenCV SIFT feature matching checks a photo against the hunt's targets, and a check-off only counts within a set distance of the target. The mobile app is built with Flutter and the backend runs on MongoDB Atlas. Our segmentation models ran locally and were reached through a Cloudflare tunnel."
+          },
+          {
+            heading: 'Challenges and what we learned',
+            text: "Resource-heavy segmentation models bogged down our hardware, and it took work to get clean stickers every time and accurate voice commands without false triggers. This was a first for all of us working with screen-less smart glasses, which pushed us to design around hands-free capture instead of visuals on the wearable. That constraint ended up being a strength: the core features stay accessible to everyone, while glasses users get seamless, hands-free interaction."
+          },
+          {
+            heading: 'Learn more',
+            text: "Check out our official project submission on Devpost:",
+            link: { url: 'https://devpost.com/software/scrapp-62cj9w', label: 'Scrapp on Devpost' }
+          }
+        ]
+      }
+    },
+    'medifyrx': {
+      title: 'Medify.Rx',
+      description: "A web and mobile app that turns confusing medical jargon, prescription labels, and drug interactions into plain language. It won Most Convoluted Tech Stack at TigerHacks 2026.",
+      date: 'Fall 2026',
+      status: 'Complete',
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/myAaWumrUJ8',
+          caption: "Project video for Medify.Rx with a format inspired by Mucinex’s “Mr. Mucus” ads."
+        }
+      ],
+      imageUrl: null,
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: "Medify.Rx helps people understand their health information without spiraling down a Google rabbit hole. Built at TigerHacks 2026, it won the award for Most Convoluted Tech Stack, which, once you see everything it is built on, is well deserved."
+          },
+          {
+            heading: 'Why did we build it?',
+            text: "As students, many of us deal with health problems made worse by being away from home, feeling confused, and feeling alone. Doctors use complicated terms that can make a high heart rate sound like a heart attack, and it is hard to know which medications are safe to combine. Research backs this up: patients often misinterpret common medical phrases, excessive online health searching (cyberchondria) increases anxiety, and focusing on side effects can even cause the nocebo effect. So Medify keeps answers concise and lets users control how much detail they receive."
+          },
+          {
+            heading: 'What does it do, and how did we build it?',
+            text: "Medify has three main features, spread across a mobile app, a web app, and a server:",
+            bulletPoints: [
+              "Compremedic: explains prescription labels, medication forms, and consent forms in plain language. On mobile (Expo / React Native), a live camera highlighter runs ML Kit OCR on device and overlays explanations with text-to-speech. On the web (Vite + React 19), labels are read from photos, PDFs, and Word documents entirely in the browser using Tesseract, pdf.js, and mammoth.",
+              "Prescriptive: visualizes interactions between your medications, foods, and allergies as a 3D tree built with three.js, WebXR, and MediaPipe hand tracking, so you can explore it with your hands.",
+              "Medictionary: quick medication and health Q&A powered by Google Gemini, with sourced answers and adjustable detail level.",
+              "Behind it all: an Express + MongoDB server handles accounts and drug lookups through RxNorm and openFDA. A placeholder system protects critical values like dosages and dates, with a glossary fallback if AI output looks unsafe."
+            ]
+          },
+          {
+            heading: 'What are we proud of, and what did we learn?',
+            bulletPoints: [
+              "Real-time hand tracking that makes exploring your medications feel natural and novel",
+              "An interactive 3D graph that makes complex medical information easier to understand",
+              "Every insight is grounded in evidence-backed research",
+              "For several of us, this was a first deep dive into WebXR and iOS app development, plus a new deployment setup with Namecheap, Vercel, and Render"
+            ]
+          },
+          {
+            heading: 'Live and ready for judging',
+            text: "Medify.Rx was fully deployed for TigerHacks, and our website is still up today. Our mobile app also worked for judging demos on both Android and iOS, with working accounts and file transfer between the mobile and web apps.",
+            link: { url: 'https://www.medifyrx.online/', label: 'Visit medifyrx.online' }
+          },
+          {
+            heading: 'Learn more',
+            text: "Check out our official project submission on Devpost:",
+            link: { url: 'https://devpost.com/software/medify-z3lqgv', label: 'Medify.Rx on Devpost' }
+          }
+        ]
+      }
+    },
+    'mysight': {
+      title: 'mysight',
+      description: "A hackathon prototype for the Snap Spectacles that uses augmented reality as a real-world aid for people with PTSD and anxiety, built at MIT Reality Hack 2026.",
+      date: 'January 2026',
+      status: 'Complete',
+      // Videos appear in the same order as on the Devpost.
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/1Tngz3l_SmQ',
+          caption: "Sizzle reel: a quick overview of the project and the motivation behind it."
+        },
+        {
+          url: 'https://www.youtube.com/embed/vZ2_xbBUSxY',
+          caption: "Technical demo: a detailed walkthrough of every feature in mysight."
+        },
+        {
+          url: 'https://www.youtube.com/embed/LW7OFCInrXA',
+          caption: "Developer interview: a fun extra we wanted to make to commemorate our experience and how each of us contributed to the project."
+        }
+      ],
+      imageUrl: null,
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: "mysight uses augmented reality on Snap Spectacles to create a supportive, real-world mental health aid for people with PTSD and/or anxiety. Rather than removing users from reality, it enhances their surroundings with therapeutic AR tools that promote grounding, emotional regulation, and gradual exposure. The goal is to help users recover progressively and safely while keeping their dignity, privacy, and control over their own healing journey."
+          },
+          {
+            heading: 'Where did the idea come from?',
+            text: "The hackathon theme was dreams, and we spent a lot of time thinking about what that meant. We kept coming back to the idea that everyone should have the freedom to dream, but that mental illness too often takes that away through anxiety, fear, and panic that build up over time. We thought of veterans in our lives whose fear had made it hard to live a normal life. This tool is for them, for us, and for you."
+          },
+          {
+            heading: 'What does it do, and how did we build it?',
+            text: "mysight was built from the ground up for the Snap Spectacles in Lens Studio, and has three main tools:",
+            bulletPoints: [
+              "Trigger censoring: an on-device YOLO model, which we trained ourselves on 8,000+ images for gun and dog detection, blacks out any triggers the user has selected",
+              "Grounding: strategies for panic attacks drawn from PTSD research, plus a calming bubble-popping activity animated in Blender and pre-rendered for performance, with a custom purple Lens Studio rendering pipeline",
+              "Audio journal: Snap Cloud handles recording and playback so users can process emotions at their own pace, alongside a licensed therapist"
+            ]
+          },
+          {
+            text: "Lens Studio is a newer platform with fewer resources, but the Snap developers at the event were a huge help (special thanks to Alessio and Jesse). The snowstorm (see below) also cut our development time by hours, so we had to work fast and avoid scope creep, and we finished just in time."
+          },
+          {
+            heading: 'Developer Interview: my segment',
+            videoIndex: 2, // timestamps in this list seek videos[2]
+            bulletPoints: [
+              "[2:44] My segment of the interview (2:44 to 5:17)"
+            ]
+          },
+          {
+            heading: 'Snowed In: Boston Weather',
+            text: "Boston’s weather gave Reality Hack 2026 a memorable ending. Snow fell all day during judging, cutting the event short and moving closing ceremonies online. By the next morning, we woke up to over 20 inches of snow! Our flights home were delayed, so the weekend wrapped up with an unexpected snow day and a little extra adventure around the city."
+          },
+          {
+            heading: 'Learn more',
+            text: "Check out our official project submission on Devpost:",
+            link: { url: 'https://devpost.com/software/mysight-19aq32', label: 'mysight on Devpost' }
+          }
         ]
       }
     },
@@ -394,6 +686,13 @@ function ProjectDetailPage() {
   return <Navigate to="/" replace />;
 }
 
+  // Normalize to a list so one or many videos render the same way
+  const videos = project.videos
+    ? project.videos
+    : project.videoUrl
+      ? [{ url: project.videoUrl, caption: project.caption }]
+      : [];
+
 return (
   <div className="project-detail-page">
     <div className="project-detail-container">
@@ -430,32 +729,42 @@ return (
         )}
       </header>
 
-            {/* Media Section - Only show if videoUrl or imageUrl exists */}
-      {(project.videoUrl || project.imageUrl || project.pdfUrl) && (
-      <div className="project-media">
-        <div 
-          className="media-container"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {project.videoUrl ? (
+      {/* Media Section - supports one video (videoUrl) or several (videos: [{url, caption}]) */}
+      {videos.map((video, i) => (
+        <div className="project-media" key={video.url} id={`project-video-${i}`}>
+          <div
+            className="media-container"
+            onMouseEnter={() => setHoveredVideo(i)}
+            onMouseLeave={() => setHoveredVideo(null)}
+          >
             <div className="relative">
               <iframe
-                src={project.videoUrl}
-                title="Project Video"
+                key={videoStarts[i]?.nonce}
+                src={videoStarts[i] ? `${video.url}?start=${videoStarts[i].seconds}&autoplay=1` : video.url}
+                title={`Project Video ${i + 1}`}
                 className="project-page-video"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               ></iframe>
-              {isHovered && (
+              {hoveredVideo === i && (
                 <div className="video-hover-effects">
                   <div className="top-glow"></div>
                   <div className="bottom-glow"></div>
                 </div>
               )}
             </div>
-          ) : project.pdfUrl ? (
+          </div>
+          <p className="project-caption">
+            {video.caption}
+          </p>
+        </div>
+      ))}
+
+      {videos.length === 0 && (project.imageUrl || project.pdfUrl) && (
+      <div className="project-media">
+        <div className="media-container">
+          {project.pdfUrl ? (
             <iframe
               src={project.pdfUrl}
               title="Project PDF"
@@ -498,21 +807,63 @@ return (
             </p>
             {section.bulletPoints && (
               <ul className="section-bullets">
-                {section.bulletPoints.map((point, pointIndex) => (
-                  <li key={pointIndex} className="bullet-point">
-                    {point}
-                  </li>
-                ))}
+                {section.bulletPoints.map((point, pointIndex) => {
+                  // Bullets starting with [m:ss] become links that seek the section's video
+                  const match = section.videoIndex !== undefined && point.match(/^\[(\d+):(\d{2})\]\s*(.*)$/);
+                  return (
+                    <li key={pointIndex} className="bullet-point">
+                      {match ? (
+                        <>
+                          <button
+                            type="button"
+                            className="timestamp-link"
+                            onClick={() => seekVideo(section.videoIndex, parseInt(match[1], 10) * 60 + parseInt(match[2], 10))}
+                            aria-label={`Play video from ${match[1]}:${match[2]}`}
+                          >
+                            {match[1]}:{match[2]}
+                          </button>
+                          {' '}{match[3]}
+                        </>
+                      ) : point}
+                    </li>
+                  );
+                })}
               </ul>
+            )}
+            {section.link && (
+              <p className="section-text">
+                <a
+                  href={section.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="timestamp-link"
+                >
+                  {section.link.label}
+                </a>
+              </p>
             )}
           </section>
         ))}
       </article>
 
+      {/* Paper embed - bottom of page, above navigation */}
+      {project.paperUrl && (
+        <div className="project-pdf-section">
+          <iframe
+            src={project.paperUrl}
+            title="Project Paper"
+            className="project-page-pdf"
+          ></iframe>
+          {project.paperCaption && (
+            <p className="project-caption">{project.paperCaption}</p>
+          )}
+        </div>
+      )}
+
       {/* Navigation back */}
       <div className="project-navigation">
         <button 
-          onClick={() => window.location.href = '/Portfolio/#projects'}
+          onClick={() => window.location.href = '/#projects'}
           className="back-button"
         >
           ← Back to Projects

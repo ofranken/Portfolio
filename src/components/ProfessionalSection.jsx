@@ -15,6 +15,7 @@ import OutstandingJunior from "../images/profdevmedia/OutstandingJunior.png";
 import TV26 from "../images/profdevmedia/TV26.jpg";
 import AWE26 from "../images/profdevmedia/AWE26.png";
 import REU26 from "../images/profdevmedia/UMN-NSF-REU-26.jpg";
+import ITB26 from "../images/profdevmedia/itb26.jpeg";
 
 function TimelineCard({ date, title, description, image, link }) {
   const handleCardClick = () => {
@@ -152,7 +153,7 @@ function ProfessionalSection() {
       id: 13,
       date: "June 2026",
       title: "Augmented World Expo (AWE) 2026",
-      description: "Attended the conference as MUVR's Co-President, reconnecting with ICXR members nationwide, exploring new XR technologies, witnessing the Snap Spectacles launch, and gaining fresh research ideas through conversations with XR students and industry professionals.",
+      description: "Attended the conference as MUVR's Co-President, reconnecting with ICXR members nationwide, exploring new XR technologies, witnessing the Snap SPECS launch, and gaining fresh research ideas through conversations with XR students and industry professionals.",
       image: AWE26,
       link: "https://lnkd.in/p/gVU5Wy67"
     },
@@ -163,6 +164,14 @@ function ProfessionalSection() {
       description: "Completed an NSF funded research internship in Human-Centered Computing for Social Good at the University of Minnesota, conducting a multi-study investigation into how users perceive virtual nature features across AR and VR under Dr. Victoria Interrante. Along the way, I gained exposure to the graduate research lifecycle and connected with faculty and graduate students across HCI, XR, and perceptual psychology.",
       image: REU26,
       link: "https://lnkd.in/p/gVU5Wy67"
+    },
+    {
+      id: 15,
+      date: "November 2026",
+      title: "Immerse the Bay 2026",
+      description: "Returned to Stanford’s 36-hour XR hackathon, where I teamed up with three first-time participants to build Scrapp, a digital scrapbooking app for Meta AI glasses, and prototyped with Raven Prisms in a one-hour mini hack (which we won!).",
+      image: ITB26,
+      link: "https://lnkd.in/p/gcN6GgVF"
     },
     
    
