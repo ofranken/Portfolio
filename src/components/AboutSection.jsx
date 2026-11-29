@@ -8,7 +8,7 @@ import AboutFlower from "../images/backgrounds/revised-about-flower.png";
 
 function AboutSection() {
 
-    return <section className="about-section">
+    return <section id="section-about" className="about-section">
 
 
         <div className="about-outer-container">

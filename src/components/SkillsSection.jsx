@@ -8,7 +8,7 @@ import LensStudioIcon from '../images/icons/skill icons/lensstudio-icon.svg?reac
 
 function SkillsSection() {
 
-    return <section className="skills-section">
+    return <section id="section-skills" className="skills-section">
     <img src={Orbs} className="orbs"/>
     <h2 className="section-title skills-title">Skills...</h2>
     <p id="skill-instruction">Click on any skill icon to see the most representative project.</p>

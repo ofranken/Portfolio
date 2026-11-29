@@ -180,7 +180,7 @@ function ProfessionalSection() {
   ];
 
   return (
-    <section className="professional-section">
+    <section id="section-developments" className="professional-section">
       <img src={ProfessionalSpacer} className="spacer"/>
       <h2 className="section-title skills-title">Professional Development...</h2>
       <p id="professional-instruction">Click on the icon for each timeline section to view related media.</p>

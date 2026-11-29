@@ -43,9 +43,18 @@ function ProjectDetailPage() {
       description: 'Virtual reality application for the Meta Quest headsets designed in collaboration with electrical computer engineering faculty to aid in semiconductor education.',
       date: 'July 2025',
       status: 'Ongoing',
-      videoUrl: 'https://www.youtube.com/embed/AS8h9n8L7sw',
+      // Newest video first. Neither reflects the current state of the project.
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/tx2KC6Tj7iE',
+          caption: "This demo video was recorded in Fall 2025. It provides a fuller look at the project's functionality, development, and design choices, including side-by-side comparisons of specific simulation steps and their real-world counterparts. Please note that this video does not reflect the current state of the project: additional training modules and design changes have been added since the time of recording."
+        },
+        {
+          url: 'https://www.youtube.com/embed/AS8h9n8L7sw',
+          caption: "Full demo of the photolithography module from Spring 2025. Please note that this video not only predates the Capitol video, but many recent training modules and design changes as well. Together, these two videos show the transition from handheld iPads to a more modern information center in the simulation."
+        }
+      ],
       imageUrl: null,
-      caption: 'See full demo of the photolithography module.',
       content: {
         sections: [
           {
@@ -63,9 +72,9 @@ function ProjectDetailPage() {
           {
             heading: 'What are the different sections and what are their development statuses?',
             bulletPoints: [
-              'Photolithography Module: Polishing, Complete',
+              'Photolithography Module: Complete',
               'Reactive Ion Etching (RIE) Module: Complete',
-              'Sputtering Module: Work In Progress',
+              'Sputtering Module: Work In Progress, upcoming user testing in Spring 2027',
               'PPE Module: Not Started',
             ],
             text: 'Note: We are focused on completing the tutorial modes first since the other versions will simply disable certain features'

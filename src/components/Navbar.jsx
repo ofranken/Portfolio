@@ -4,6 +4,7 @@ import {Link, useLocation} from "react-router-dom";
 import "../styles/main.css";
 import logo from "../images/Portfolio Initials Logo - White.png";
 import {useScroll, useMotionValueEvent} from "framer-motion";
+import {scrollToSection} from "../utils/scrollToSection";
 import Resume from  "../images/profdevmedia/Franken Resume.pdf";
 
 
@@ -38,6 +39,14 @@ function Navbar() {
     // ... rest of your component
 
     
+    // Scrolls to the section based on its live position, so it stays accurate at any window size
+    const handleNavClick = (name) => {
+        navRef.current.classList.remove("responsive_nav"); // close the mobile menu
+        if (location.pathname === "/") {
+            scrollToSection(name);
+        }
+    }
+
     const showNavbar = () => {
         navRef.current.classList.toggle("responsive_nav");
     }
@@ -47,35 +56,12 @@ function Navbar() {
         <header className={scrolled ? "dark-gradient-background" : "gradient-background"}>
             <img src={logo} height="150px"></img>
             <nav ref={navRef}>
-                <Link to="/#about" onClick={() => {
-                    if(location.pathname === "/") {
-                        window.scrollTo({top: 1300, behavior: "smooth"});
-                    }
-                }}>About</Link>
-                <Link to="/#skills" onClick={() => {
-                    if(location.pathname === "/") {
-                        window.scrollTo({top: 2500, behavior: "smooth"});
-                    }
-                }}>Skills</Link>
-                <Link to="/#projects" onClick={() => {
-                    if(location.pathname === "/") {
-                        window.scrollTo({top: 3750, behavior: "smooth"});
-                    }
-                }}>Projects</Link>
-                <Link to="/#developments" onClick={() => {
-                    if(location.pathname === "/") {
-                        window.scrollTo({top: 5400, behavior: "smooth"});
-                    }
-                }}>Developments</Link>
-                <Link to="/#contact" onClick={(e) => {
-                    if(location.pathname === "/") {
-                        e.preventDefault();
-                        window.scrollTo({
-                            top: document.documentElement.scrollHeight,
-                            behavior: "smooth"
-                        });
-                    }
-                }}>Contact</Link>
+                <Link to="/#about" onClick={() => handleNavClick("about")}>About</Link>
+                <Link to="/#skills" onClick={() => handleNavClick("skills")}>Skills</Link>
+                <Link to="/#projects" onClick={() => handleNavClick("projects")}>Projects</Link>
+                <Link to="/#publications" onClick={() => handleNavClick("publications")}>Publications</Link>
+                <Link to="/#developments" onClick={() => handleNavClick("developments")}>Developments</Link>
+                <Link to="/#contact" onClick={() => handleNavClick("contact")}>Contact</Link>
                 <a href={Resume} target="_blank" rel="noopener noreferrer">Resume</a>
                 <button className="nav-btn nav-close-btn" onClick={showNavbar}>
                     <FaTimes />
