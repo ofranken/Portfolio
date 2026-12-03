@@ -5,6 +5,7 @@ import websiteCover from "../images/projectmedia/website-project-cover.png"
 import iPermitWorkbook from "../images/projectmedia/iPermit-Workbook.pdf";
 import TVInColor from "../images/projectmedia/TigerVerse-In-Color.png";
 import VIEPaper from "../images/projectmedia/VIE-CHI-Paper.pdf";
+import PerfectPitchSlides from "../images/projectmedia/Perfect-Pitch-Slides.pdf";
 import REUPoster from "../images/projectmedia/NSFREU26Poster-OliviaFranken.png"
 
 function ProjectDetailPage() {
@@ -656,6 +657,64 @@ function ProjectDetailPage() {
         ]
       }
     },
+    'perfect-pitch': {
+      title: 'Perfect Pitch Senior Capstone',
+      description: 'A karaoke app that matches songs to your vocal range and listening history, for solo singers and whole groups. Built by a six-person senior capstone team.',
+      date: 'Fall 2026',
+      status: 'Ongoing',
+      // Slides render above the video (see slidesUrl in the page below)
+      slidesUrl: PerfectPitchSlides,
+      slidesCaption: 'Slides from our capstone course pitch, covering the problem, the app concept, example user flows, and our technical plan. Follow along with our presentation video below!',
+      videos: [
+        {
+          url: 'https://www.youtube.com/embed/rs6gqPRG120',
+          caption: 'Recording of our pitch presentation. It walks through the idea, the app design, and how we plan to build it. My individual part of the presentation runs from 4:06 to 6:55.'
+        }
+      ],
+      imageUrl: null,
+      content: {
+        sections: [
+          {
+            heading: 'Project Overview',
+            text: 'Perfect Pitch is my senior capstone, built with a team of six karaoke-loving developers. We are currently in the research, UX design, and technical planning phase. Implementation begins in Spring 2027, with the goal of releasing matching Android and iOS apps to the app stores by the end of that semester.'
+          },
+          {
+            heading: 'What problem are we solving?',
+            text: 'Most people have no idea what their vocal range is, so choosing a karaoke song is a guessing game that often ends with a chorus that is too high or low to hit. It gets even trickier with friends, especially for duets or trios, since every voice is different and someone has to decide who takes which part.'
+          },
+          {
+            heading: 'What does it enable you to do?',
+            bulletPoints: [
+              'Find your range: A short vocal test where you sing your lowest and highest notes will help you determine your vocal range. If you\'re a music expert, you can also enter your known range manually.',
+              'Discover your favorites that fit: Your \"For You\" feed ranks your favorite and most-played Spotify songs by how well they suit your voice, with filters for solos, duets, and saved songs.',
+              'Request and rate: Check in to a venue by QR code, request songs, then tell us if it was too low, too high, or just right.',
+              'Pitch Parties: Invite friends to a shared party, see the vocal range you all have in common, and get duet and group picks that mark who takes the lower and higher parts.',
+              'DJ side: Venue accounts live in the same app with their own flow for managing the request list, showing the check-in QR code, and viewing crowd stats built from guests who opt in to share their music taste.'
+            ]
+          },
+          {
+            heading: 'How will we build it?',
+            bulletPoints: [
+              'App: React Native with TypeScript and Expo, so one codebase covers iOS and Android',
+              'Backend: Supabase (PostgreSQL) for relational data, Spotify sign-in, and row-level security',
+              'Music data: the Spotify Web API for listening history and the iTunes Search API for 30-second previews',
+              'Audio: McLeod and pYIN pitch detection to measure voices live on the phone, and DEMUCS to separate vocals from songs offline'
+            ]
+          },
+          {
+            heading: 'How do the recommendations work?',
+            text: 'Songs are labeled with their own vocal ranges ahead of time by an offline Python pipeline: it separates the vocals from a song preview, tracks the pitch, filters out unreliable frames, and saves the song\'s range and its comfortable middle. When you open the app, we pull your top Spotify tracks from the past month, six months, or year, drop anything outside your range, and rank the rest by how close each sits to the middle of your voice. For groups, we find the range everyone overlaps on and compare songs against that. Your fit ratings after each song help adjust your range over time.'
+          },
+          {
+            heading: 'What\'s next?',
+            text: 'We will begin implementation in Spring 2027 and aim to ship Android and iOS versions to the app stores by the end of the semester.'
+          },
+          {
+            text: 'Want the full details? Watch our pitch presentation above, or feel free to reach out!'
+          }
+        ]
+      }
+    },
     'portfolio-website': {
       title: 'Portfolio Website',
       description: 'Modern, responsive portfolio website with smooth animations built with React and CSS3.',
@@ -737,6 +796,22 @@ return (
           </div>
         )}
       </header>
+
+      {/* Slides (optional) - shown above the video(s) */}
+      {project.slidesUrl && (
+        <div className="project-media">
+          <div className="media-container">
+            <iframe
+              src={project.slidesUrl}
+              title="Project Slides"
+              className="project-page-pdf"
+            ></iframe>
+          </div>
+          {project.slidesCaption && (
+            <p className="project-caption">{project.slidesCaption}</p>
+          )}
+        </div>
+      )}
 
       {/* Media Section - supports one video (videoUrl) or several (videos: [{url, caption}]) */}
       {videos.map((video, i) => (

@@ -17,6 +17,7 @@ import mysightCover from "../images/Cover mysight.png"
 import medifyCover from "../images/Cover MedifyRx.png"
 import scrappCover from "../images/Cover Scrapp.png"
 import ravenCover from "../images/Cover Raven.png"
+import perfectPitchCover from "../images/Cover Perfect Pitch.png"
 
 function ProjectCards() {
   const projects = [
@@ -37,6 +38,12 @@ function ProjectCards() {
       name: "VIE VR Immersive Eye Tracking",
       description: "VIE (VR Immersive Eye Tracking) is a work-in-progress open-source toolkit whose five modules let researchers prepare, collect, analyze and visualize gaze data from VR studies.",
       image: vieCover
+    },
+    {
+      id: 'perfect-pitch',
+      name: "Perfect Pitch Senior Capstone",
+      description: "A senior capstone in progress: a karaoke app that recommends songs matching your vocal range and listening history, for solo singers and groups.",
+      image: perfectPitchCover
     },
     {
       id: 'scrapp',
